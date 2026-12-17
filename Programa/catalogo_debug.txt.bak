@@ -51,12 +51,11 @@
       "bono_stat": 2
     },
     {
-      "tipo": "Veneno",
-      "nombre": "Vaper",
-      "descripcion": "67",
-      "id_sprite": "custom_item.png",
-      "pts_dano": 10,
-      "mensaje_muerte": "El veneno consumió tu determinación..."
+      "tipo": "Curacion",
+      "nombre": "67",
+      "descripcion": "Ítem creado en la Mesa de Debug.",
+      "id_sprite": "dice_brace.png",
+      "pts_curacion": 6
     }
   ]
 }

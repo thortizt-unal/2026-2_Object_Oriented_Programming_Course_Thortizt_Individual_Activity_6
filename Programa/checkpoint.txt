@@ -1,11 +1,11 @@
 {
   "nombre_sala": "Sala de Pruebas",
   "spawn_x": 116,
-  "spawn_y": 336,
+  "spawn_y": 352,
   "kris": {
     "vida": 20,
     "pos_x": 116,
-    "pos_y": 336,
+    "pos_y": 352,
     "arma_equipada": {
       "tipo": "Arma",
       "nombre": "Pencil",
@@ -24,21 +24,6 @@
   },
   "baul": {
     "capacidad_max": 24,
-    "items_guardados": [
-      {
-        "tipo": "Curacion",
-        "nombre": "Darkburger",
-        "descripcion": "Una hamburguesa misteriosa. Restaura 15 HP.",
-        "id_sprite": "darkburger.png",
-        "pts_curacion": 15
-      },
-      {
-        "tipo": "Curacion",
-        "nombre": "Darkburger",
-        "descripcion": "Una hamburguesa misteriosa. Restaura 15 HP.",
-        "id_sprite": "darkburger.png",
-        "pts_curacion": 15
-      }
-    ]
+    "items_guardados": []
   }
 }

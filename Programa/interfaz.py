@@ -318,6 +318,7 @@ class VentanaDebug(tk.Toplevel):
             exportselection=False,
         )
         self.list_recetas.pack(pady=(0, 8))
+        self.list_recetas.bind("<<ListboxSelect>>", self._cargar_receta)
 
         btn_frame = tk.Frame(panel_izq, bg=BG_PANEL)
         btn_frame.pack(fill="x")
@@ -423,6 +424,17 @@ class VentanaDebug(tk.Toplevel):
             relief="ridge",
         ).grid(row=6, column=0, columnspan=2, pady=(12, 4), sticky="ew")
 
+        tk.Button(
+            panel_der,
+            text="Actualizar receta (Update)",
+            command=self._actualizar_receta,
+            bg="#222244",
+            fg=HP_VERDE,
+            font=FUENTE_TEXTO,
+            bd=2,
+            relief="ridge",
+        ).grid(row=7, column=0, columnspan=2, pady=4, sticky="ew")
+
         # Pie
         pie = tk.Frame(self, bg=BG_NEGRO)
         pie.pack(fill="x", pady=(10, 0))
@@ -462,6 +474,58 @@ class VentanaDebug(tk.Toplevel):
             else:
                 detalle = ""
             self.list_recetas.insert(tk.END, f"[{etiqueta}] {item.nombre} ({detalle})")
+        
+    def _cargar_receta(self, _event: object = None) -> None:
+        sel = self.list_recetas.curselection()
+        if not sel:
+            return
+        item = self._recetas_actuales[sel[0]]
+        self.combo_tipo.set(type(item).__name__)
+        self._actualizar_etiqueta_stat()
+        if isinstance(item, Curacion):
+            valor = item.pts_curacion
+        elif isinstance(item, Veneno):
+            valor = item.pts_dano
+        else:
+            valor = item.bono_stat
+        campos = [
+            (self.entry_nombre, item.nombre),
+            (self.entry_desc, item.descripcion),
+            (self.entry_stat, valor),
+            (self.entry_sprite, item.id_sprite),
+        ]
+        if isinstance(item, Veneno):
+            campos.append((self.entry_muerte, item.mensaje_muerte))
+        for entrada, texto in campos:
+            entrada.delete(0, tk.END)
+            entrada.insert(0, str(texto))
+
+    def _actualizar_receta(self) -> None:
+        anterior = self._nombre_seleccionado()
+        if not anterior:
+            return
+        tipo = self.combo_tipo.get()
+        clases = {"Curacion": Curacion, "Veneno": Veneno, "Arma": Arma, "Armadura": Armadura}
+        try:
+            try:
+                valor = int(self.entry_stat.get().strip())
+            except ValueError:
+                raise ValueError("El valor debe ser un número entero.") from None
+            datos = [
+                self.entry_nombre.get().strip(),
+                self.entry_desc.get().strip() or "Ítem creado en la Mesa de Debug.",
+                self.entry_sprite.get().strip() or "default.png",
+                valor,
+            ]
+            if tipo == "Veneno":
+                datos.append(self.entry_muerte.get().strip() or "Has caído...")
+            plantilla = clases[tipo](*datos)
+            self.catalogo.actualizar_receta(anterior, plantilla)
+            self.app.reproducir_sonido("power")
+            self._refrescar_catalogo()
+            self.lbl_estado.config(text=f"* Receta '{plantilla.nombre}' actualizada.", fg=HP_VERDE)
+        except (ValueError, KeyError, ItemDuplicadoError, PersistenciaError, OSError) as exc:
+            self.lbl_estado.config(text=f"! {exc}", fg=HP_ROJO)
 
     def _crear_receta(self) -> None:
         tipo = self.combo_tipo.get()

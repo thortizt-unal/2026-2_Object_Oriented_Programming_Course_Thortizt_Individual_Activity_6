@@ -465,20 +465,36 @@ class CatalogoDEBUG:
         if persistir and self._repositorio is not None:
             self._repositorio.guardar_catalogo(self)
 
-    def eliminar_receta(self, nombre: str, persistir: bool = True) -> Item:
-        """Borra una receta del catálogo. Si no se puede guardar, la receta vuelve."""
-        clave = self._normalizar(nombre)
-        if clave not in self._recetas:
-            raise KeyError(f"La receta '{nombre}' no existe en el catálogo.")
-        receta = self._recetas.pop(clave)
-        if persistir and self._repositorio is not None:
-            try:
-                self._repositorio.guardar_catalogo(self)
-            except Exception:
-                self._recetas[clave] = receta  # revertir: no dejar el catálogo a medias
-                raise
-        return receta
+    def eliminar_receta(self, nombre: str, persistir: bool = True) -> None:
+        self._obtener_plantilla(nombre)  # KeyError si no existe
+        copia = dict(self._recetas)
+        del self._recetas[self._normalizar(nombre)]
+        if persistir:
+            self._guardar_o_deshacer(copia)
 
+    def actualizar_receta(self, nombre_anterior: str, plantilla: Item, persistir: bool = True) -> None:
+        self._obtener_plantilla(nombre_anterior)
+        anterior = self._normalizar(nombre_anterior)
+        nueva = self._normalizar(plantilla.nombre)
+        if nueva != anterior and nueva in self._recetas:
+            raise ItemDuplicadoError(f"Ya existe una receta llamada '{plantilla.nombre}'.")
+        copia = dict(self._recetas)
+        self._recetas = {
+            (nueva if clave == anterior else clave): (copy.deepcopy(plantilla) if clave == anterior else item)
+            for clave, item in copia.items()
+        }
+        if persistir:
+            self._guardar_o_deshacer(copia)
+
+    def _guardar_o_deshacer(self, copia: dict) -> None:
+        if self._repositorio is None:
+            return
+        try:
+            self._repositorio.guardar_catalogo(self)
+        except Exception:
+            self._recetas = copia
+            raise
+        
     def _obtener_plantilla(self, nombre: str) -> Item:
         clave = self._normalizar(nombre)
         if clave not in self._recetas:
