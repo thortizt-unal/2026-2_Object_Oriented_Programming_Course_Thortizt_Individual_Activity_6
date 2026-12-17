@@ -14,7 +14,7 @@
 
 *Sistema de inventario y habitación inspirado en DELTARUNE*
 
-[🎮 Ver código](Programa/interfaz.py) · [📐 Ver diagrama](diagramas/Sala%20de%20Pruebas.mdj) · [📜 Instrucciones de uso](INSTRUCCIONES.md)
+[🎮 Ver código](Programa/interfaz.py) · [📐 Ver diagrama](Diagramas/Sala%20de%20Pruebas.mdj) · [📜 Instrucciones de uso](INSTRUCCIONES.md)
 
 </div>
 
