@@ -1,0 +1,54 @@
+{
+  "recetas": [
+    {
+      "tipo": "Curacion",
+      "nombre": "Darkburger",
+      "descripcion": "Una hamburguesa misteriosa. Restaura 15 HP.",
+      "id_sprite": "darkburger.png",
+      "pts_curacion": 15
+    },
+    {
+      "tipo": "Curacion",
+      "nombre": "CD Bagel",
+      "descripcion": "Un bagel brillante. Restaura 20 HP.",
+      "id_sprite": "cd_bagel.png",
+      "pts_curacion": 20
+    },
+    {
+      "tipo": "Veneno",
+      "nombre": "Battery Acid",
+      "descripcion": "Ácido de batería de Queen. NO beber.",
+      "id_sprite": "battery_acid.png",
+      "pts_dano": 99,
+      "mensaje_muerte": "Bebiste ácido de batería... El juego ha terminado."
+    },
+    {
+      "tipo": "Arma",
+      "nombre": "Spooky Sword",
+      "descripcion": "Espada oscura ligeramente inquietante.",
+      "id_sprite": "spooky_sword.png",
+      "bono_stat": 2
+    },
+    {
+      "tipo": "Arma",
+      "nombre": "Bounce Blade",
+      "descripcion": "Hoja rosada que rebota al golpear.",
+      "id_sprite": "bounce_blade.png",
+      "bono_stat": 3
+    },
+    {
+      "tipo": "Armadura",
+      "nombre": "Amber Card",
+      "descripcion": "Tarjeta brillante que sube la defensa.",
+      "id_sprite": "amber_card.png",
+      "bono_stat": 1
+    },
+    {
+      "tipo": "Armadura",
+      "nombre": "Dice Brace",
+      "descripcion": "Brazalete con dados que dicen 'WIN'.",
+      "id_sprite": "dice_brace.png",
+      "bono_stat": 2
+    }
+  ]
+}

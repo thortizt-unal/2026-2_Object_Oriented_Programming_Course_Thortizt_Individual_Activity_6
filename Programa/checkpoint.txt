@@ -1,0 +1,44 @@
+{
+  "nombre_sala": "Sala de Pruebas",
+  "spawn_x": 116,
+  "spawn_y": 336,
+  "kris": {
+    "vida": 20,
+    "pos_x": 116,
+    "pos_y": 336,
+    "arma_equipada": {
+      "tipo": "Arma",
+      "nombre": "Pencil",
+      "descripcion": "Un lápiz común. Bueno para hacer tareas.",
+      "id_sprite": "pencil.png",
+      "bono_stat": 0
+    },
+    "armadura_equipada": {
+      "tipo": "Armadura",
+      "nombre": "Bandage",
+      "descripcion": "Una curita ya usada varias veces.",
+      "id_sprite": "bandage.png",
+      "bono_stat": 0
+    },
+    "inventario": []
+  },
+  "baul": {
+    "capacidad_max": 24,
+    "items_guardados": [
+      {
+        "tipo": "Curacion",
+        "nombre": "Darkburger",
+        "descripcion": "Una hamburguesa misteriosa. Restaura 15 HP.",
+        "id_sprite": "darkburger.png",
+        "pts_curacion": 15
+      },
+      {
+        "tipo": "Curacion",
+        "nombre": "Darkburger",
+        "descripcion": "Una hamburguesa misteriosa. Restaura 15 HP.",
+        "id_sprite": "darkburger.png",
+        "pts_curacion": 15
+      }
+    ]
+  }
+}
