@@ -7,7 +7,7 @@
 Necesitas Python instalado. Desde la carpeta principal del proyecto:
 
 ```bash
-# Opcional: imágenes y sonido
+# IMPORTANTE
 python -m pip install pillow pygame-ce
 
 cd Programa
