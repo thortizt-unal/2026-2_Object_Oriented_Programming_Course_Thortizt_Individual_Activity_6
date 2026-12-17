@@ -40,7 +40,7 @@ Este repositorio contiene el **ejercicio final** de la Actividad 6. Es una aplic
 | Entregable | Archivo |
 |:---|:---|
 | 🎮 Interfaz del juego | [`interfaz.py`](Programa/interfaz.py) |
-| 📐 Diagrama UML (StarUML) | [`Sala de Pruebas.mdj`](diagramas/Sala%20de%20Pruebas.mdj) |
+| 📐 Diagrama UML (StarUML) | [`Sala de Pruebas.mdj`](Diagramas/Sala%20de%20Pruebas.mdj) |
 | 📜 Guía de uso | [`INSTRUCCIONES.md`](INSTRUCCIONES.md) |
 
 ## ✨ Funcionalidades
