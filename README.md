@@ -14,7 +14,7 @@
 
 *Sistema de inventario y habitación inspirado en DELTARUNE*
 
-[🎮 Ver código](interfaz.py) · [📐 Ver diagrama](Sala%20de%20Pruebas.mdj) · [▶️ Cómo ejecutar](#-cómo-ejecutar)
+[🎮 Ver código](Programa/interfaz.py) · [📐 Ver diagrama](diagramas/Sala%20de%20Pruebas.mdj) · [📜 Instrucciones de uso](INSTRUCCIONES.md)
 
 </div>
 
@@ -39,34 +39,16 @@ Este repositorio contiene el **ejercicio final** de la Actividad 6. Es una aplic
 
 | Entregable | Archivo |
 |:---|:---|
-| 🎮 Interfaz del juego | [`interfaz.py`](interfaz.py) |
-| 📐 Diagrama UML (StarUML) | [`Sala de Pruebas.mdj`](Sala%20de%20Pruebas.mdj) |
+| 🎮 Interfaz del juego | [`interfaz.py`](Programa/interfaz.py) |
+| 📐 Diagrama UML (StarUML) | [`Sala de Pruebas.mdj`](diagramas/Sala%20de%20Pruebas.mdj) |
+| 📜 Guía de uso | [`INSTRUCCIONES.md`](INSTRUCCIONES.md) |
 
 ## ✨ Funcionalidades
 
 - 🎒 **Mochila** de 12 espacios para usar, equipar, inspeccionar o tirar ítems.
-- 📦 **Baúl dimensional** para guardar y retirar objetos.
+- 📦 **Baúl dimensional** de 24 espacios para guardar y retirar objetos.
 - 🛠️ **Puerta debug** para crear y borrar recetas de ítems.
 - ⭐ **Punto de guardado** para volver tras un *Game Over*.
-
-## 🕹️ Controles
-
-| Tecla | Acción |
-|:---:|:---|
-| `Flechas` / `WASD` | Moverse |
-| `Z` / `Enter` | Interactuar |
-| `C` / `I` | Abrir el inventario |
-| `ESC` | Cerrar menú |
-
-## ▶️ Cómo ejecutar
-
-```bash
-# Opcional: imágenes y sonido
-python -m pip install pillow pygame-ce
-
-# Iniciar el juego
-python interfaz.py
-```
 
 ## 🧰 Herramientas
 
